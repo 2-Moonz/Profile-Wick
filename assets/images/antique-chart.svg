@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <pattern id="graticule" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" stroke="#75684f" stroke-opacity=".12" stroke-width="1"/>
+      <circle cx="0" cy="0" r="2" fill="#8c7957" fill-opacity=".22"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0V12" stroke="#867555" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+    <filter id="soften"><feGaussianBlur stdDeviation=".5"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#e6dac0" fill-opacity=".24"/>
+  <rect width="1600" height="1000" fill="url(#graticule)"/>
+  <g fill="#a99b78" fill-opacity=".22" stroke="#756a50" stroke-opacity=".4" stroke-width="2" stroke-linejoin="round">
+    <path d="M110 236l38-39 52-17 42-38 49-6 28 20 45 4 25 25 43 2 32 28-8 29-34 7-14 28-35 7-24 34-32 10-10 34-29 19-9 37-31 13-9 42-27 21-14 52-28 25-15-12 5-43-18-28 6-37-17-31 11-27-20-20 1-30-24-18 8-28-25-23 4-25-21-19 10-25-26-19 14-22z"/>
+    <path d="M361 442l29 13 24 31 7 34 31 21 9 44-16 31-4 49-29 28-5 41-24 20-11 38-25 29-13 48-23 15-12-34 13-39-5-35 18-33-4-33 20-27-8-28 18-23-8-24 17-28-8-25 15-24-15-30z"/>
+    <path d="M656 219l32-27 49-8 31-22 60 8 24 20 48 5 31 26 37 2 22 22 52 3 19 25-17 24-37-4-27 21-43-2-29 22-35-9-27 17-33-10-24 17-34-12-27 10-30-17-32 10-21-21-32 2-17-27-30-8-12-31 19-16z"/>
+    <path d="M762 319l44 3 31 22 17 42 26 30 3 42 21 31-1 48 18 42-13 33 8 37-20 35-4 39-30 30-21 1-14-36-25-25-9-40-26-24-4-42-25-27 5-43-20-29 6-42-17-29 13-40-15-32 18-31z"/>
+    <path d="M1072 233l42-24 43 8 33-16 47 15 34-4 37 21 48 1 32 20 40 1 19 25-14 24-31-2-24 17-33-7-21 20-38-11-28 19-29-12-33 15-27-20-29 6-14-26-33-5-8-30-29-11z"/>
+    <path d="M1297 465l37-21 39 13 22 27 38 14 19 32-13 26-31 10-18 29-38 2-28 25-29-12-20-35-30-18-4-39 22-23z"/>
+    <path d="M1440 702l38-13 38 20 17 35-19 28-45-2-28-23z"/>
+    <path d="M214 158l11-20 28 3 12 16-14 13-26 1zM478 372l18-14 23 10 5 18-21 10-22-9zM1019 399l12-15 17 8-3 17-18 6zM1192 615l19-17 17 8 4 18-18 10-18-7z"/>
+  </g>
+  <g fill="url(#hatch)" opacity=".55">
+    <path d="M120 239l82-81 101-26 112 42 88 95-76 96-94 36-72 92-64-31-50-90-34-88z"/>
+    <path d="M646 218l115-67 130 21 99 57-46 89-99 18-74 80-94-48-76-63z"/>
+    <path d="M1060 230l114-53 137 16 127 61-61 87-136-16-89 59-97-55z"/>
+  </g>
+  <g stroke="#6e6248" stroke-opacity=".21" stroke-width="2">
+    <path d="M0 500h1600M800 0v1000" stroke-dasharray="5 9"/>
+    <ellipse cx="800" cy="500" rx="700" ry="390"/>
+    <ellipse cx="800" cy="500" rx="480" ry="260"/>
+    <path d="M100 500c160-250 330-375 700-375s540 125 700 375c-160 250-330 375-700 375S260 750 100 500z"/>
+  </g>
+  <g stroke="#675c46" stroke-opacity=".24" stroke-width="2" fill="none">
+    <path d="M60 640c90-30 130-40 190-22 55 18 91 8 122-21 30-29 68-32 107-16M456 796c80-35 109-65 133-103 29-45 47-56 88-66M567 292c75 22 122 42 171 84 47 40 74 61 119 73M902 192c-42 58-67 104-64 155 4 45 24 78 64 102M1110 440c69-50 120-64 184-48 38 10 70 35 108 31M1129 784c62-45 113-64 172-56 46 7 84 25 123 61"/>
+    <path d="M187 275c45 13 75 37 100 72m102 89c48-6 84 4 112 30m-55 312c40-10 72-35 101-72m590-433c43 6 81 24 114 53m-63 498c45-22 85-22 128-7" stroke-dasharray="3 7"/>
+  </g>
+  <g fill="#665a43" fill-opacity=".35" font-family="Georgia,serif" font-style="italic" font-size="20" letter-spacing="3">
+    <text x="707" y="486">OCEAN</text>
+    <text x="947" y="686" font-size="15">CHARTED WATERS</text>
+  </g>
+  <g transform="translate(1470 866)" stroke="#665a43" stroke-opacity=".46" fill="none">
+    <circle r="52" stroke-width="1.5"/><circle r="37" stroke-width="1"/>
+    <path d="M0-48L10-8 0 0-10-8zM0 48L-10 8 0 0 10 8zM-48 0L-8-10 0 0-8 10zM48 0L8 10 0 0 8-10z" fill="#8e805e" fill-opacity=".42"/>
+    <path d="M0-63v126M-63 0H63" stroke-width="1"/>
+  </g>
+  <rect x="12" y="12" width="1576" height="976" stroke="#6c6048" stroke-opacity=".32" stroke-width="2"/>
+</svg>

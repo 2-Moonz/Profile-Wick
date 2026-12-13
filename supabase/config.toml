@@ -1,0 +1,4 @@
+project_id = "profile-wick"
+
+[functions.fleet-game]
+verify_jwt = true

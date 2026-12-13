@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#071a2b">
+	<title>Fleet Command — Battleship</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/styles.css">
+	<script src="assets/supabase-config.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+	<script src="assets/script.js" defer></script>
+</head>
+<body>
+	<main class="app-shell">
+		<header class="topbar">
+			<a class="brand" href="index.html" aria-label="Battleship home">
+				<span class="brand-mark" aria-hidden="true">✦</span>
+				<span>FLEET</span>
+			</a>
+			<div class="topbar-status"><span class="live-dot"></span><span id="phase-label">CHOOSE GAME MODE</span></div>
+		</header>
+
+		<section class="game-layout" aria-label="Battleship game">
+			<aside class="control-panel">
+				<div class="panel-heading">
+					<div>
+						<div class="step-label" id="step-label">PHASE 00 <span>/ MODE</span></div>
+						<h2 id="panel-title">Pick a battle</h2>
+					</div>
+					<div class="step-icon" aria-hidden="true">⌖</div>
+				</div>
+				<p class="panel-copy" id="panel-copy">Create a room or join a friend. The browser is not the referee.</p>
+
+				<div class="nation-picker" role="group" aria-label="Choose your navy">
+					<span class="tool-label">CHOOSE YOUR NAVY</span>
+					<div class="nation-options">
+						<button class="nation-option is-selected" type="button" data-nation="usa" aria-pressed="true">
+							<span class="flag-wrap"><span class="flag-fallback" aria-hidden="true">🇺🇸</span><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1f8.svg" alt="" class="nation-flag-image" loading="lazy"></span>
+							<span>United States</span>
+						</button>
+						<button class="nation-option" type="button" data-nation="russia" aria-pressed="false">
+							<span class="flag-wrap"><span class="flag-fallback" aria-hidden="true">🇷🇺</span><img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1fa.svg" alt="" class="nation-flag-image" loading="lazy"></span>
+							<span>Russia</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="multiplayer-panel" id="multiplayer-panel">
+					<div class="ability-label">ONLINE · TWO CAPTAINS</div>
+					<button class="button button-primary room-create" id="create-room-button" type="button">Create room <span aria-hidden="true">↗</span></button>
+					<div class="room-join-row">
+						<input id="room-code-input" type="text" inputmode="text" maxlength="10" autocomplete="off" placeholder="ROOM CODE" aria-label="Room code">
+						<button class="button button-secondary" id="join-room-button" type="button">Join</button>
+					</div>
+					<div class="room-code-card is-hidden" id="room-code-card">
+						<span>SHARE THIS CODE</span>
+						<strong id="room-code-value"></strong>
+						<button id="copy-room-code" type="button" aria-label="Copy room code">Copy</button>
+					</div>
+					<p class="online-status" id="online-status" aria-live="polite">Two players. One ocean. Questionable diplomacy.</p>
+					<button class="solo-button" id="solo-mode-button" type="button">Play solo vs. computer</button>
+				</div>
+
+				<div id="fleet-setup-controls" class="is-hidden">
+				<div class="fleet-list" id="fleet-list" aria-label="Ships to place"></div>
+
+				<div class="placement-tools" id="placement-tools">
+					<div class="orientation-row">
+						<span class="tool-label">DIRECTION</span>
+						<button class="direction-button" id="direction-button" type="button" aria-label="Change ship direction">
+							<span id="direction-icon" aria-hidden="true">↔</span>
+							<span id="direction-name">HORIZONTAL</span>
+							<span class="key-hint">R</span>
+						</button>
+					</div>
+					<div class="action-row">
+						<button class="button button-secondary" id="random-button" type="button"><span aria-hidden="true">⤨</span> Randomize</button>
+						<button class="button button-quiet" id="clear-button" type="button">Clear</button>
+					</div>
+					<button class="button button-primary start-button" id="start-button" type="button" disabled>Deploy fleet <span aria-hidden="true">→</span></button>
+				</div>
+				<button class="solo-button mode-switch-button is-hidden" id="switch-mode-button" type="button">Back to multiplayer menu</button>
+				</div>
+
+				<div class="battle-tools is-hidden" id="battle-tools">
+					<div class="turn-status"><span class="turn-indicator"></span><span id="turn-message">Your turn — choose a target.</span></div>
+					<div class="ability-panel" id="ability-panel" aria-label="Fleet abilities">
+						<div class="ability-label">CARRIER &amp; SUBMARINE</div>
+						<div class="ability-actions">
+							<button class="ability-button" id="airstrike-button" type="button"><span class="ability-icon" aria-hidden="true">✈</span><span><strong>Air strike</strong><small>Choose 3 targets</small></span></button>
+							<button class="ability-button" id="torpedo-button" type="button"><span class="ability-icon" aria-hidden="true">➤</span><span><strong>Torpedo</strong><small>2 torpedoes left</small></span></button>
+							<button class="ability-button" id="recon-button" type="button"><span class="ability-icon" aria-hidden="true">◉</span><span><strong>Recon</strong><small>Scan 2 × 2 once</small></span></button>
+						</div>
+						<div class="ability-confirm is-hidden" id="ability-confirm-row">
+							<span id="ability-selection-count">Choose three enemy positions</span>
+							<button class="ability-cancel" id="ability-cancel-button" type="button">Cancel</button>
+							<button class="ability-confirm-button" id="ability-confirm-button" type="button" disabled>Launch</button>
+						</div>
+					</div>
+					<div class="score-row">
+						<div><span class="score-number" id="hits-count">0</span><span class="score-caption">HITS</span></div>
+						<div class="score-divider"></div>
+						<div><span class="score-number" id="misses-count">0</span><span class="score-caption">MISSES</span></div>
+					</div>
+					<button class="button button-secondary start-button" id="new-game-button" type="button">New game <span aria-hidden="true">↻</span></button>
+				</div>
+
+				<div class="panel-footnote"><span aria-hidden="true">✳</span><span id="footnote-text">Click to place · right-click to rotate · drag to move.</span></div>
+			</aside>
+
+			<section class="boards-area" aria-label="Game boards">
+				<div class="board-card player-card">
+					<div class="board-heading">
+						<div class="board-title-wrap"><span class="board-marker friendly"></span><span class="board-flag" id="player-flag" aria-label="United States flag"><span class="flag-fallback" aria-hidden="true">🇺🇸</span><img class="nation-flag-image" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1fa-1f1f8.svg" alt=""></span><div><h2>Your waters</h2><p id="player-subtitle">PLACE YOUR FLEET</p></div></div>
+						<span class="board-coordinate">01 — 10</span>
+					</div>
+					  <div class="board-frame"><div class="axis axis-top" aria-hidden="true"></div><div class="axis axis-left" aria-hidden="true"></div><div class="grid" id="player-board" role="grid" aria-label="Your ocean grid"></div></div>
+					<div class="board-legend" id="player-legend"><span><i class="legend-ship"></i> Your ship</span><span><i class="legend-hit"></i> Hit</span><span><i class="legend-miss"></i> Miss</span></div>
+				</div>
+
+				<div class="versus-divider" aria-hidden="true"><span>VS</span></div>
+
+				<div class="board-card enemy-card is-muted" id="enemy-card">
+					<div class="board-heading">
+						<div class="board-title-wrap"><span class="board-marker hostile"></span><span class="board-flag" id="enemy-flag" aria-label="Russian flag"><span class="flag-fallback" aria-hidden="true">🇷🇺</span><img class="nation-flag-image" src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f1f7-1f1fa.svg" alt=""></span><div><h2>Enemy waters</h2><p id="enemy-subtitle">AWAITING DEPLOYMENT</p></div></div>
+						<span class="board-coordinate">01 — 10</span>
+					</div>
+					<div class="board-frame"><div class="axis axis-top" aria-hidden="true"></div><div class="axis axis-left" aria-hidden="true"></div><div class="grid" id="enemy-board" role="grid" aria-label="Enemy ocean grid"></div></div>
+					<div class="board-legend"><span><i class="legend-target"></i> Target waters</span><span><i class="legend-hit"></i> Hit</span><span><i class="legend-miss"></i> Miss</span></div>
+				</div>
+			</section>
+			<div class="mission-layer" id="mission-layer" aria-hidden="true"></div>
+		</section>
+		<footer class="footer"><span>FLEET NOTES</span><span class="art-credit">Flags: <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a></span></footer>
+	</main>
+</body>
+</html>
